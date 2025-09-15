@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Rental Mobil</title>
+</head>
+<body>
+  <h2>Rental Mobil</h2>
+  <p>Biaya sewa mobil per hari: Rp350.000</p>
+  <p>Biaya supir per hari: Rp150.000</p>
+  <p>Biaya asuransi per sewa: Rp30.000</p>
+
+  <label>Jumlah hari sewa: </label>
+  <input type="number" id="hari" min="1" value="1">
+  <button onclick="hitungSewa()">Hitung</button>
+
+  <p id="hasil"></p>
+
+  <script>
+    function hitungSewa() {
+      let hari = document.getElementById("hari").value;
+      let biayaMobil = 350000;
+      let biayaSupir = 150000;
+      let biayaAsuransi = 30000;
+
+      let total = (biayaMobil + biayaSupir) * hari + biayaAsuransi;
+      document.getElementById("hasil").innerHTML =
+        "Total biaya sewa: Rp" + total.toLocaleString();
+    }
+  </script>
+</body>
+</html>
